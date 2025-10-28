@@ -1,0 +1,163 @@
+/* For my design, I wanted to use a rich colour palette and ornamental elements so that the prototype 
+immediately exudes a sense of regality. The use of green and gold was intentional, the green evokes 
+organic creativity, while the gold symbolises luxury and traditional art. The first two sections are meant 
+to be visually dense, featuring baroque designs around the borders and rich typography to showcase maximalism.
+As the user scrolls, the aesthetic gradually simplifies. The colours become less vibrant, the ornaments disappear,
+and the overall layout is more functional than expressive. This reduction in visual complexity not only 
+symbolises the shift cultural shift in artistic expression but also reinforces the core them of my design. 
+*/
+
+/* For usabilility, I didn't want to rely on static navigation, so I chose to use scrolling as the main
+interaction method. I believe that scrolling supports the narrative of the project, as the user scrolls 
+down, the maximalism fades. The goal was for the user to move through this evolution, rather than just observe it. 
+Each section fades as the user continues to scroll, creating a sense of progress. The simplicity of 
+the interaction mimics minimalism, while the visuals in the earlier sections depict the
+expressiveness of maximalism. 
+
+For the feedback, it was designed to be simple to use. As the user scrolls down, the maximalism fades. 
+I didn't want to overwhel the user with multiple features, just wanted something simple they can scroll 
+through to get the narrative. 
+*/
+
+/* The designs in this prototype were made in Figma, I exported the designs and implemented them for
+project. 
+*/
+
+/* Looking ahead, if I were to finish this project, I would want to enhance the experience by adding more 
+sections and refining the transitions between them. I would also want to polish the visuals
+and possibly experiment with sound design. 
+
+The biggest challenge I faced was with with the layering and translation of my Figma designs into CSS.
+Some elements didn't align as expected, which made achieving the precision difficult. Therefore I 
+decided to transfer my designs from Figma by exporting, this is because I wanted to focus more
+on the interactivity than the visual aspect. I also feel that I couldve also made the transition 
+from maximalism to minimalism smoother. 
+*/
+
+/* Ultimately, this project was meant to capture the death of beauty in all forms of art. Through the
+transformation of colour, typography, and atmosphere, it reflects how our world has prioritised
+simplification for functionality, at the cost of eccentricity ad emotional depth.
+*/
+
+body {
+    font-family: 'Italiana', serif;
+    scroll-behavior: smooth;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow-x: hidden;
+    background: linear-gradient(#0E5E39 100%, #2D3933 0%);
+}
+
+.Intro {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #1C3A2C 0%, #0E5E39 100%);
+  margin: 0 auto; 
+  opacity: 1;
+}
+
+.intro-container {
+  position: relative;
+  width: 90vw; 
+  aspect-ratio: 16 / 9;
+  max-width: 1920px;
+  height: auto;
+}
+
+.introPage {
+    height: 100%;
+    position: relative; 
+    left: 4%;
+}
+
+.Maximalism {
+  display: flex;
+  height: 100vh;
+  background: radial-gradient(circle at 50% 50%, #1C3A2C 0%, #0E5E39 100%);
+  margin: 0 auto; 
+}
+
+.content2 {
+  position: relative;
+  width: 90vw; 
+  aspect-ratio: 16 / 9;
+  max-width: 1920px;
+  height: auto;
+}
+
+.maxiPage {
+    height: 95%;
+    position: relative; 
+    left: 4%;
+    top: 4%;
+}
+
+.maxiText {
+    position: absolute;
+    left: 16%;
+    top: 67%;
+    font-size: 1.2rem;
+    color: #CBA135;
+}
+
+.Transition {
+  display: flex;
+  height: 100vh;
+  background: #1C3A2C;
+  margin: 0 auto; 
+}
+
+.content3 {
+  position: relative;
+  width: 90vw; 
+  aspect-ratio: 16 / 9;
+  max-width: 1920px;
+  height: auto;
+}
+
+.traPage {
+    height: 100%;
+    position: relative; 
+    left: 1%;
+}
+
+.traText {
+    position: absolute;
+    left: 40%;
+    top: 45%;
+    color: #EFDFB7;
+    font-family:Arial, Helvetica, sans-serif
+}
+
+.Minimalism {
+  display: flex;
+  height: 100vh;
+  background: #2D3933;
+  margin: 0 auto;
+}
+
+.content4 {
+  position: relative;
+  width: 90vw; 
+  aspect-ratio: 16 / 9;
+  max-width: 1920px;
+  height: auto;
+}
+
+.miniText {
+    position: relative;
+    left: 5%;
+    top: 86%;
+    color: white;
+    font-family:Arial, Helvetica, sans-serif
+}
+
+section {
+    opacity: 0;
+    transition: opacity 1.2s ease-in-out;
+}
+
+section.show {
+    opacity: 1; 
+}
